@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Home, Loader2, MapPinned, Shovel } from "lucide-react";
+import { AlertCircle, CheckCircle2, Home, Loader2, MapPinned, Shovel } from "lucide-react";
 import { Field, useIsClient } from "@/components/forms";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Alert, AlertDescription } from "@/components/ui/misc";
 import { authClient } from "@/lib/auth-client";
@@ -24,6 +25,18 @@ const DEMO_ACCOUNTS = [
 ];
 const DEMO_PASSWORD = "snowber-demo";
 
+// /reset-password sends people back here with ?reset=1 after a successful change.
+const subscribeNoop = () => () => {};
+const cameFromReset = () => new URLSearchParams(window.location.search).get("reset") === "1";
+
+/** Better Auth's messages are technical; show plain ones for the common cases. */
+function friendlyError(error: { code?: string; message?: string; status?: number }): string {
+  if (error.code === "INVALID_EMAIL_OR_PASSWORD") return "That email and password don't match. Check for typos, or reset your password.";
+  if (error.status === 403) return error.message ?? "This account can't sign in. Contact the Snowber controller.";
+  if (error.status === 429) return "Too many attempts. Wait a minute and try again.";
+  return error.message ?? "Those details don't match an account.";
+}
+
 export function SignInForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -33,6 +46,7 @@ export function SignInForm() {
   const [pending, startTransition] = useTransition();
   // Until React hydrates, a click would trigger a plain HTML form submit; keep the button disabled.
   const hydrated = useIsClient();
+  const justReset = useSyncExternalStore(subscribeNoop, cameFromReset, () => false);
 
   const signIn = (creds: { email: string; password: string }) =>
     startTransition(async () => {
@@ -40,7 +54,7 @@ export function SignInForm() {
       setDemoEmail(creds.password === DEMO_PASSWORD ? creds.email : null);
       const { error } = await authClient.signIn.email(creds);
       if (error) {
-        setError(error.message ?? "Those details don't match an account.");
+        setError(friendlyError(error));
         return;
       }
       router.push("/dashboard");
@@ -54,6 +68,12 @@ export function SignInForm() {
         <CardDescription>Sign in to book a clearing, see your route or run dispatch.</CardDescription>
       </CardHeader>
       <CardContent>
+        {justReset && !error && (
+          <Alert className="mb-4">
+            <CheckCircle2 aria-hidden />
+            <AlertDescription>Your password was changed. Sign in with the new one.</AlertDescription>
+          </Alert>
+        )}
         <form
           className="grid gap-4"
           onSubmit={(e) => {
@@ -73,7 +93,13 @@ export function SignInForm() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </Field>
-          <Field label="Password" htmlFor="password">
+          <div className="grid gap-2">
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password">Password</Label>
+              <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
+                Forgot password?
+              </Link>
+            </div>
             <PasswordInput
               id="password"
               autoComplete="current-password"
@@ -81,9 +107,10 @@ export function SignInForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-          </Field>
+          </div>
           {error && (
             <Alert variant="destructive">
+              <AlertCircle aria-hidden />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
