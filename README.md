@@ -208,6 +208,8 @@ After seeding (`npm run db:seed`), sign in at `/sign-in` using password **`snowb
 
 ### 7.1 Prerequisites & Environment Setup
 
+> **No credentials required:** payments, storage, email, and routing fall back to local implementations, so every feature runs without API keys (optional integrations: Section 7.4).
+
 - **Node.js** `>= 20.19` (Node 22 LTS recommended) and **npm**
 - **PostgreSQL** `14+` running locally (e.g., Homebrew `postgresql@16` or Docker)
 
@@ -301,8 +303,8 @@ TEST_DATABASE_URL="postgresql://snowber:snowber@localhost:5432/snowber_test" npm
 
 ## 8. Deployment Information
 
-- **Live Application URL:** Deployed for the course demonstration (set `BETTER_AUTH_URL` to the deployed HTTPS origin; update the repository's GitHub **About** URL or environment target as applicable).
-- **Target Architecture:**
+- **Live Application URL:** Not deployed. Deployment is optional for this course, so Snowber is run and evaluated locally via the Development Guide (Section 7).
+- **Planned Target Architecture** (to deploy, set `BETTER_AUTH_URL` to the HTTPS origin):
   - **Application Compute:** Node.js container / platform service (e.g., Railway, Render, DigitalOcean App Platform, or Vercel) running `npm run build` followed by `npx prisma migrate deploy && npm start`. Note that Server-Sent Events (`/api/events`) and `sharp` native binaries run cleanly on standard Node.js 22 runtimes.
   - **Managed Database:** Managed PostgreSQL 16 instance with the `btree_gist` extension enabled (applied automatically by our migration).
   - **Cloud Storage & Outgoing Mail:** Private AWS S3 or Cloudflare R2 bucket configured with `STORAGE_DRIVER="s3"` and the CORS policy in Section 7.3, plus `RESEND_API_KEY` and `EMAIL_FROM` for transactional password-reset emails.
