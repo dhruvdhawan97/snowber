@@ -59,7 +59,7 @@ async function Tools() {
         </CardHeader>
         <CardContent>
           {tools.length === 0 ? (
-            <p className="text-sm text-muted-foreground">The tool library is empty right now.</p>
+            <EmptyState title="Nothing to rent">The tool library is empty right now.</EmptyState>
           ) : (
             <RentalForm
               tools={tools.map((t) => ({
