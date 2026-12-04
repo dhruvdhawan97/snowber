@@ -52,14 +52,20 @@ async function Library() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
         <div className="grid min-w-0 content-start gap-6">
-          {requests.length > 0 && (
-            <Card className="border-warning/60">
+            {(
+                <Card className={ requests.length > 0 ? "border-warning/60" : undefined } >
               <CardHeader>
                 <CardTitle>Requests ({requests.length})</CardTitle>
                 <CardDescription>A tool can only be reserved once for any stretch of time.</CardDescription>
               </CardHeader>
-              <CardContent className="grid gap-2">
-                {requests.map((r) => (
+    < CardContent className = "grid gap-2" >
+    {
+        requests.length === 0 && (
+            <EmptyState title="No requests"> New tool requests from cleaners show up here for approval.</EmptyState>
+                )
+    }
+{
+    requests.map((r) => (
                   <div key={r.id} className="flex flex-wrap items-center gap-2 rounded-lg border p-3">
                     <div className="mr-auto grid min-w-0 gap-0.5">
                       <p className="font-medium">
