@@ -86,7 +86,17 @@ async function Library() {
                     <ActionButton size="sm" disabled={!r.canApprove || r.clash !== null} action={approveRentalAction.bind(null, r.id)}>
                       Approve
                     </ActionButton>
-                    <ActionButton size="sm" variant="outline" action={rejectRentalAction.bind(null, r.id)}>
+                    <ActionButton
+                      size="sm"
+                      variant="outline"
+                      action={rejectRentalAction.bind(null, r.id)}
+                      confirm={{
+                        title: `Decline ${r.cleaner.name}'s request?`,
+                        description: `${r.tool.name} won't be reserved for them.`,
+                        confirmLabel: "Decline request",
+                        destructive: true,
+                      }}
+                    >
                       Decline
                     </ActionButton>
                   </div>
