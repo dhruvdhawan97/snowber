@@ -1,6 +1,6 @@
 # AI Interaction Record (`ai-session.md`)
 
-This document provides concrete evidence supporting **Section 9 (AI Assistance & Verification)** of [README.md](./README.md). Below are three representative AI sessions that meaningfully influenced Snowber's database constraints, cloud storage security, and transactional concurrency—illustrating what was useful, where AI output was flawed or incomplete, and how our team verified and corrected each design.
+This document provides concrete evidence supporting **Section 10 (AI Assistance & Verification)** of [README.md](./README.md). Below are three representative AI sessions that meaningfully influenced Snowber's database constraints, cloud storage security, and transactional concurrency—illustrating what was useful, where AI output was flawed or incomplete, and how our team verified and corrected each design.
 
 ---
 
