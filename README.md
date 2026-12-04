@@ -1,7 +1,7 @@
 # Snowber — Neighborhood Snow Clearing & Dispatch Platform
 
 > **Course:** ECE1724 — *Special Topics in Software Engineering: Modern Full-Stack Web Development* (University of Toronto)
-> **Original Project Proposal:** [PROPOSAL.md](./PROPOSAL.md) · **AI Usage Log:** [ai-session.md](./ai-session.md) · **Video Demo:** [Section 9](#9-video-demonstration)
+> **Original Project Proposal:** [PROPOSAL.md](./PROPOSAL.md) · **AI Usage Log:** [ai-session.md](./ai-session.md) · **Video Demo:** [Watch on YouTube](https://www.youtube.com/watch?v=eXzBdZ_fP28)
 
 ---
 
@@ -312,7 +312,7 @@ TEST_DATABASE_URL="postgresql://snowber:snowber@localhost:5432/snowber_test" npm
 
 ## 9. Video Demonstration
 
-- **Demo Video Link:** [TODO: Insert Video Demonstration URL]
+- **Demo Video Link:** [https://www.youtube.com/watch?v=eXzBdZ_fP28](https://www.youtube.com/watch?v=eXzBdZ_fP28)
 
 ---
 
